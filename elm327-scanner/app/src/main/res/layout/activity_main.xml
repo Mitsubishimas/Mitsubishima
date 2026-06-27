@@ -35,6 +35,41 @@
                 android:layout_marginStart="4dp" />
         </LinearLayout>
 
+        <!-- Кнопки логирования -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/btnStartLog"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="📝 Лог"
+                android:textSize="12sp"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btnExport"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="📤 Экспорт"
+                android:textSize="12sp"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btnSummary"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:text="📋 Итоги"
+                android:textSize="12sp"
+                android:layout_marginStart="4dp" />
+        </LinearLayout>
+
         <!-- Статус -->
         <TextView
             android:id="@+id/tvStatus"
@@ -45,6 +80,18 @@
             android:padding="8dp"
             android:background="#ffffff"
             android:layout_marginBottom="8dp" />
+
+        <!-- Счётчик лога -->
+        <TextView
+            android:id="@+id/tvLogCounter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="11sp"
+            android:padding="4dp"
+            android:background="#e0e0e0"
+            android:gravity="center"
+            android:visibility="gone" />
 
         <!-- Термометр CVT -->
         <com.mitsubishima.scanner.TemperatureGauge
@@ -90,7 +137,7 @@
             android:layout_marginBottom="4dp"
             android:fontFamily="monospace" />
 
-        <!-- Кнопки управления DTC -->
+        <!-- Кнопки DTC -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -116,14 +163,17 @@
                 android:layout_marginStart="4dp" />
         </LinearLayout>
 
+        <!-- История поездок -->
         <TextView
+            android:id="@+id/tvTripHistory"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="⚠️ Сброс счётчика масла только после замены!"
+            android:text=""
             android:textSize="11sp"
-            android:textColor="#cc0000"
+            android:padding="8dp"
+            android:background="#ffffff"
             android:layout_marginTop="8dp"
-            android:gravity="center" />
+            android:fontFamily="monospace" />
 
     </LinearLayout>
 </ScrollView>
