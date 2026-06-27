@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+    
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Заголовок -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="⚙️ Настройки"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/primary"
+            android:gravity="center"
+            android:padding="16dp"/>
+
+        <!-- Информация о приложении -->
+        <TextView
+            android:id="@+id/tvAppVersion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="CVT Pro v1.0.0"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:padding="12dp"
+            android:background="@color/surface"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Информация об устройстве -->
+        <TextView
+            android:id="@+id/tvDeviceInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Информация об устройстве..."
+            android:textSize="13sp"
+            android:padding="12dp"
+            android:background="@color/surface"
+            android:layout_marginBottom="16dp"
+            android:fontFamily="monospace"
+            android:textColor="@color/text_secondary"/>
+
+        <!-- Секция обновлений -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ОБНОВЛЕНИЯ"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_secondary"
+            android:padding="8dp"/>
+
+        <Button
+            android:id="@+id/btnCheckUpdate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🔄 Проверить обновления"
+            android:drawableStart="@drawable/ic_update"
+            android:drawablePadding="8dp"
+            android:layout_marginBottom="4dp"
+            style="@style/ServiceButton"/>
+
+        <ProgressBar
+            android:id="@+id/progressUpdate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:layout_margin="8dp"/>
+
+        <TextView
+            android:id="@+id/tvUpdateStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Нажмите для проверки обновлений"
+            android:textSize="13sp"
+            android:padding="8dp"
+            android:background="@color/surface"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Секция Bluetooth -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="BLUETOOTH"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_secondary"
+            android:padding="8dp"/>
+
+        <Button
+            android:id="@+id/btnBluetoothSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📱 Настройки Bluetooth"
+            android:drawableStart="@drawable/ic_bluetooth"
+            android:drawablePadding="8dp"
+            android:layout_marginBottom="4dp"
+            style="@style/ServiceButton"/>
+
+        <Button
+            android:id="@+id/btnPairedDevices"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📋 Сопряжённые устройства"
+            android:layout_marginBottom="4dp"
+            style="@style/ServiceButton"/>
+
+        <TextView
+            android:id="@+id/tvBluetoothStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Статус Bluetooth..."
+            android:textSize="13sp"
+            android:padding="8dp"
+            android:background="@color/surface"
+            android:layout_marginBottom="16dp"
+            android:fontFamily="monospace"/>
+
+        <!-- Секция данных -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ДАННЫЕ"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_secondary"
+            android:padding="8dp"/>
+
+        <Button
+            android:id="@+id/btnClearData"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🗑️ Очистить все данные"
+            android:layout_marginBottom="16dp"
+            android:textColor="@color/error"
+            style="@style/ServiceButton"/>
+
+        <!-- Секция о программе -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="О ПРИЛОЖЕНИИ"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_secondary"
+            android:padding="8dp"/>
+
+        <Button
+            android:id="@+id/btnGitHubRepo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="📂 Репозиторий на GitHub"
+            android:layout_marginBottom="4dp"
+            style="@style/ServiceButton"/>
+
+        <Button
+            android:id="@+id/btnAbout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ℹ️ О программе"
+            android:drawableStart="@drawable/ic_info"
+            android:drawablePadding="8dp"
+            style="@style/ServiceButton"/>
+
+    </LinearLayout>
+</ScrollView>
