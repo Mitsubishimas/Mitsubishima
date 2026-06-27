@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#f5f5f5">
+
+    <!-- Заголовок -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="🔧 СЕРВИСНЫЕ ФУНКЦИИ CVT"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:padding="12dp"
+        android:background="#37474F"
+        android:textColor="#FFFFFF"
+        android:gravity="center" />
+
+    <!-- Кнопки сервисных функций -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Предупреждение -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⚠️ ВНИМАНИЕ! Сервисные функции могут повлиять на работу CVT.\nВыполняйте только при необходимости!"
+                android:textSize="12sp"
+                android:textColor="#CC0000"
+                android:padding="8dp"
+                android:background="#FFEBEE"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Сброс масла -->
+            <Button
+                android:id="@+id/btnResetOil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🛢️ Сброс счётчика старения масла"
+                android:layout_marginBottom="4dp"
+                style="@style/ServiceButton" />
+
+            <!-- Калибровка шагового мотора -->
+            <Button
+                android:id="@+id/btnCalibrateMotor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⚙️ Калибровка шагового мотора"
+                android:layout_marginBottom="4dp"
+                style="@style/ServiceButton" />
+
+            <!-- Обучение давлению -->
+            <Button
+                android:id="@+id/btnLearnPressure"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📊 Обучение давлению CVT"
+                android:layout_marginBottom="4dp"
+                style="@style/ServiceButton" />
+
+            <!-- Коррекция ХХ -->
+            <Button
+                android:id="@+id/btnAdjustIdle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🔧 Коррекция оборотов ХХ"
+                android:layout_marginBottom="4dp"
+                style="@style/ServiceButton" />
+
+            <!-- Обучение подачи воздуха -->
+            <Button
+                android:id="@+id/btnLearnIdle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="💨 Обучение подачи воздуха ХХ"
+                android:layout_marginBottom="4dp"
+                style="@style/ServiceButton" />
+
+            <!-- Тест соленоидов -->
+            <Button
+                android:id="@+id/btnTestSolenoids"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🔌 Тест соленоидов CVT"
+                android:layout_marginBottom="4dp"
+                style="@style/ServiceButton" />
+
+            <!-- Адаптация точки трогания -->
+            <Button
+                android:id="@+id/btnAdaptCreep"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🚗 Адаптация точки трогания"
+                android:layout_marginBottom="4dp"
+                style="@style/ServiceButton" />
+
+            <!-- Чтение прошивки -->
+            <Button
+                android:id="@+id/btnReadFirmware"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="📟 Версия прошивки TCU"
+                android:layout_marginBottom="4dp"
+                style="@style/ServiceButton" />
+
+            <!-- Прогресс -->
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Лог выполнения -->
+            <TextView
+                android:id="@+id/tvServiceLog"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Лог выполнения..."
+                android:textSize="12sp"
+                android:padding="8dp"
+                android:background="#263238"
+                android:textColor="#00E676"
+                android:fontFamily="monospace"
+                android:minHeight="200dp"
+                android:layout_marginTop="8dp" />
+
+            <!-- Кнопка очистки лога -->
+            <Button
+                android:id="@+id/btnClearLog"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Очистить лог"
+                android:layout_marginTop="4dp"
+                android:textSize="12sp" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
