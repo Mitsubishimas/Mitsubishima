@@ -5,10 +5,12 @@ import android.util.Log;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ELM327Connection {
-    private static final String TAG = "ELM327";
+    private static final String TAG = "ELM327_CVT";
     private BluetoothSocket socket;
     private InputStream inputStream;
     private OutputStream outputStream;
@@ -25,7 +27,7 @@ public class ELM327Connection {
             outputStream = socket.getOutputStream();
             connected = true;
             
-            // Инициализация ELM327
+            // Базовая инициализация ELM327
             sendCommand("ATZ");      // Сброс
             Thread.sleep(1000);
             sendCommand("ATE0");     // Выключить эхо
@@ -34,7 +36,10 @@ public class ELM327Connection {
             sendCommand("ATS0");     // Выключить пробелы
             sendCommand("ATSP6");    // Протокол CAN 11/500
             
-            Log.d(TAG, "ELM327 инициализирован");
+            // Проверяем связь
+            String version = sendCommand("ATI");
+            Log.d(TAG, "Версия ELM327: " + version);
+            
             return true;
         } catch (Exception e) {
             Log.e(TAG, "Ошибка подключения: " + e.getMessage());
@@ -52,42 +57,156 @@ public class ELM327Connection {
             int bytes = inputStream.read(buffer);
             String response = new String(buffer, 0, bytes).trim();
             
-            Log.d(TAG, "CMD: " + command + " RESP: " + response);
+            Log.d(TAG, "CMD: " + command + " -> " + response);
             return response;
         } catch (Exception e) {
             Log.e(TAG, "Ошибка команды: " + e.getMessage());
             return "ERROR";
         }
     }
-
-    public String getRPM() {
-        return sendCommand("010C");  // PID для оборотов
+    
+    // Парсинг ответа (Hex -> Dec)
+    private double parseResponse(String hexResponse) {
+        try {
+            // Убираем всё кроме цифр и букв A-F
+            String cleanHex = hexResponse.replaceAll("[^0-9A-Fa-f]", "");
+            if (cleanHex.length() >= 2) {
+                return Integer.parseInt(cleanHex.substring(cleanHex.length() - 2), 16);
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Ошибка парсинга: " + e.getMessage());
+        }
+        return 0.0;
     }
 
-    public String getSpeed() {
-        return sendCommand("010D");  // PID для скорости
+    // === СТАНДАРТНЫЕ OBD2 ПАРАМЕТРЫ ===
+    
+    public double getEngineRPM() {
+        String response = sendCommand(JatcoCVTPIDs.ENGINE_RPM);
+        // Формула: (A*256 + B) / 4
+        return parseResponse(response) * 6.4;
+    }
+    
+    public double getVehicleSpeed() {
+        String response = sendCommand(JatcoCVTPIDs.VEHICLE_SPEED);
+        return parseResponse(response);
+    }
+    
+    public double getCoolantTemp() {
+        String response = sendCommand(JatcoCVTPIDs.COOLANT_TEMP);
+        return parseResponse(response) - 40;
+    }
+    
+    public double getThrottlePosition() {
+        String response = sendCommand(JatcoCVTPIDs.THROTTLE_POSITION);
+        return parseResponse(response) * 100.0 / 255.0;
+    }
+    
+    // === СПЕЦИФИЧНЫЕ CVT ПАРАМЕТРЫ ===
+    
+    public double getCVTFluidTemp() {
+        String response = sendCommand(JatcoCVTPIDs.CVT_FLUID_TEMP);
+        return parseResponse(response) - 40; // Коррекция как для ОЖ
+    }
+    
+    public double getCVTPrimaryPressure() {
+        String response = sendCommand(JatcoCVTPIDs.CVT_PRIMARY_PRESSURE);
+        return parseResponse(response) * 0.01; // Перевод в MPa
+    }
+    
+    public double getCVTSecondaryPressure() {
+        String response = sendCommand(JatcoCVTPIDs.CVT_SECONDARY_PRESSURE);
+        return parseResponse(response) * 0.01;
+    }
+    
+    public double getCVTGearRatio() {
+        String response = sendCommand(JatcoCVTPIDs.CVT_GEAR_RATIO);
+        double raw = parseResponse(response);
+        return raw * 0.01; // 0.01 = 1:1, 2.5 = low, 0.4 = overdrive
+    }
+    
+    public double getCVTStepMotorPosition() {
+        String response = sendCommand(JatcoCVTPIDs.CVT_STEP_MOTOR);
+        return parseResponse(response); // 0-255 шагов
+    }
+    
+    public String getTorqueConverterStatus() {
+        String response = sendCommand(JatcoCVTPIDs.CVT_TORQUE_CONVERTER);
+        double status = parseResponse(response);
+        if (status < 1) return "Разблокирован";
+        if (status < 127) return "Частичная блокировка";
+        return "Заблокирован";
+    }
+    
+    public double getOilDegradation() {
+        String response = sendCommand(JatcoCVTPIDs.CVT_OIL_DEGRADATION);
+        return parseResponse(response); // 0-100%
+    }
+    
+    // === NISSAN СПЕЦИФИЧНЫЕ ===
+    
+    public double getNissanCVTTemp() {
+        String response = sendCommand(JatcoCVTPIDs.NISSAN_CVT_TEMP);
+        return parseResponse(response) - 40;
+    }
+    
+    public double getEngineTorque() {
+        String response = sendCommand(JatcoCVTPIDs.NISSAN_ENGINE_TORQUE);
+        return parseResponse(response); // Nm
     }
 
-    public String getTemperature() {
-        return sendCommand("0105");  // PID для температуры ОЖ
-    }
-
-    public List<String> getCVTData() {
-        List<String> data = new ArrayList<>();
-        data.add(sendCommand("0105")); // Температура масла CVT
-        data.add(sendCommand("010C")); // Обороты двигателя
-        data.add(sendCommand("010D")); // Скорость
+    // === ПОЛУЧЕНИЕ ВСЕХ ДАННЫХ ===
+    
+    public Map<String, Object> getAllCVTData() {
+        Map<String, Object> data = new HashMap<>();
+        
+        data.put("rpm", getEngineRPM());
+        data.put("speed", getVehicleSpeed());
+        data.put("coolantTemp", getCoolantTemp());
+        data.put("throttle", getThrottlePosition());
+        data.put("cvtTemp", getCVTFluidTemp());
+        data.put("primaryPressure", getCVTPrimaryPressure());
+        data.put("secondaryPressure", getCVTSecondaryPressure());
+        data.put("gearRatio", getCVTGearRatio());
+        data.put("stepMotor", getCVTStepMotorPosition());
+        data.put("tcStatus", getTorqueConverterStatus());
+        data.put("oilDegradation", getOilDegradation());
+        
         return data;
     }
-
-    public String getDTC() {
-        return sendCommand("03");    // Чтение кодов ошибок
+    
+    // === DTC (КОДЫ ОШИБОК) ===
+    
+    public List<String> getDTCs() {
+        List<String> dtcList = new ArrayList<>();
+        String response = sendCommand("03"); // Чтение DTC
+        
+        // Парсим ответ
+        if (response.contains("43")) {
+            String[] parts = response.split("43");
+            for (String part : parts) {
+                if (part.length() >= 4) {
+                    String decoded = JatcoCVTPIDs.decodeDTC("43" + part.trim());
+                    dtcList.add(decoded);
+                }
+            }
+        }
+        
+        return dtcList.isEmpty() ? List.of("Нет ошибок") : dtcList;
     }
-
+    
     public String clearDTC() {
-        return sendCommand("04");    // Сброс кодов ошибок
+        return sendCommand("04");
     }
-
+    
+    // === СЕРВИСНЫЕ ФУНКЦИИ ===
+    
+    public String resetOilDegradationCounter() {
+        // Команда сброса счётчика старения масла
+        // (Требует специального доступа, зависит от модели CVT)
+        return sendCommand("ATSH7E0"); // Установка заголовка для TCU
+    }
+    
     public boolean isConnected() {
         return connected && socket.isConnected();
     }
@@ -95,6 +214,7 @@ public class ELM327Connection {
     public void disconnect() {
         try {
             if (socket != null && socket.isConnected()) {
+                sendCommand("ATPC"); // Закрыть протокол
                 socket.close();
                 connected = false;
             }

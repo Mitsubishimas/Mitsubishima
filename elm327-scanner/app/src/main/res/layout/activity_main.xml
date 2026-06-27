@@ -1,52 +1,95 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="16dp">
-
-    <Button
-        android:id="@+id/btnConnect"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Подключиться к ELM327" />
-
-    <TextView
-        android:id="@+id/tvStatus"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Статус: отключено"
-        android:textSize="16sp"
-        android:layout_marginTop="10dp" />
-
+    android:layout_height="match_parent">
+    
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="20dp">
+        android:orientation="vertical"
+        android:padding="16dp">
 
         <Button
-            android:id="@+id/btnScan"
-            android:layout_width="0dp"
+            android:id="@+id/btnConnect"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Сканировать" />
+            android:text="🔌 Подключиться к ELM327"
+            android:textSize="16sp" />
 
-        <Button
-            android:id="@+id/btnClearDTC"
-            android:layout_width="0dp"
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="Сброс DTC" />
+            android:text="Статус: Отключено"
+            android:textSize="14sp"
+            android:layout_marginTop="10dp"
+            android:padding="8dp"
+            android:background="#f0f0f0" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="10dp">
+
+            <Button
+                android:id="@+id/btnScan"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="📊 Мониторинг"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btnClearDTC"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="🔧 DTC"
+                android:layout_marginStart="4dp"
+                android:layout_marginEnd="4dp" />
+
+            <Button
+                android:id="@+id/btnResetOil"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="🛢️ Сброс"
+                android:layout_marginStart="4dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvData"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Данные двигателя..."
+            android:textSize="14sp"
+            android:layout_marginTop="16dp"
+            android:padding="12dp"
+            android:background="#e8f4e8"
+            android:fontFamily="monospace"
+            android:lineSpacingExtra="4dp" />
+
+        <TextView
+            android:id="@+id/tvCVTData"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Данные вариатора..."
+            android:textSize="14sp"
+            android:layout_marginTop="8dp"
+            android:padding="12dp"
+            android:background="#e8e8f4"
+            android:fontFamily="monospace"
+            android:lineSpacingExtra="4dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="⚠️ Сброс счётчика масла только после замены масла в CVT!"
+            android:textSize="12sp"
+            android:textColor="#cc0000"
+            android:layout_marginTop="16dp"
+            android:gravity="center" />
+
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/tvData"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Данные: ожидание..."
-        android:textSize="14sp"
-        android:layout_marginTop="20dp"
-        android:fontFamily="monospace" />
-
-</LinearLayout>
+</ScrollView>
